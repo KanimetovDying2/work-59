@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import type { Film } from "./types";
+import { fetchJokesApi } from "./api/jokes";
 import { Loader } from "./components/Loader/Loader";
 import { MovieForm } from "./components/MovieForm/MovieForm";
 import { MovieList } from "./components/MovieList/MovieList";
@@ -10,7 +11,6 @@ import { Button } from "./components/Button/Button";
 const App = () => {
   const saved = localStorage.getItem("movies");
   const initialMovies = saved ? JSON.parse(saved) : [];
-  const URL = "https://api.chucknorris.io/jokes/random";
 
   const [loading, setLoading] = useState(false);
   const [movies, setMovies] = useState<Film[]>(initialMovies);
@@ -19,21 +19,9 @@ const App = () => {
   const [jokes, setJokes] = useState<{ id: string; text: string }[]>([]);
 
   const fetchJokes = async () => {
-    const requests = [];
     try {
       setLoading(true);
-
-      for (let i = 0; i < 5; i++) {
-        requests.push(fetch(URL));
-      }
-      const responses = await Promise.all(requests);
-      const data = await Promise.all(responses.map((res) => res.json()));
-
-      const jokesData = data.map((item) => ({
-        id: crypto.randomUUID(),
-        text: item.value,
-      }));
-
+      const jokesData = await fetchJokesApi(5);
       setJokes(jokesData);
     } catch (error) {
       console.error("WARNIG! Error fetching jokes:", error);
