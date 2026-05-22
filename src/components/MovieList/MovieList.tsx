@@ -1,3 +1,4 @@
+import "./MovieList.css";
 import type { Film } from "../../types";
 
 type MovieListProps = {
@@ -8,13 +9,18 @@ type MovieListProps = {
 
 export const MovieList = ({ movies, onDelete, startEdit }: MovieListProps) => {
   return (
-    <div>
+    <div className="list">
       {movies.map((movie) => (
-        <div key={movie.id}>
-          <span onClick={() => startEdit(movie)}>
-            {movie.title}
-          </span>
-          <button onClick={() => onDelete(movie.id)}>X</button>
+        <div key={movie.id} className="item" onClick={() => startEdit(movie)}>
+          <span>{movie.title}</span>
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              onDelete(movie.id);
+            }}
+          >
+            X
+          </button>
         </div>
       ))}
     </div>

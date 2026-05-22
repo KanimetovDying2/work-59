@@ -1,12 +1,21 @@
+import "./Joke.css";
+
+type JokeItem = {
+  id: string;
+  text: string;
+};
+
 type JokeProps = {
-  jokes: string[];
+  jokes: JokeItem[];
 };
 
 export const Joke = ({ jokes }: JokeProps) => {
   return (
-    <div>
-      {jokes.map((joke, i) => (
-        <p key={i}>{joke}</p>
+    <div className="joke-wrapper">
+      {jokes.map((joke) => (
+        <p className="joke-item" key={joke.id}>
+          {joke.text}
+        </p>
       ))}
     </div>
   );
