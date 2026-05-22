@@ -1,10 +1,11 @@
 type MovieFormProps = {
   inputValue: string;
   setInputValue: (value: string) => void;
-  addMovie: () => void
+  addMovie: () => void;
+  editingId: string | null;
 };
 
-export const MovieForm = ({ inputValue, setInputValue, addMovie }: MovieFormProps) => {
+export const MovieForm = ({ inputValue, setInputValue, addMovie, editingId }: MovieFormProps) => {
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     addMovie();
@@ -16,7 +17,7 @@ export const MovieForm = ({ inputValue, setInputValue, addMovie }: MovieFormProp
         value={inputValue}
         onChange={(e) => setInputValue(e.target.value)}
       />
-      <button type="submit">Add</button>
+      <button type="submit">{editingId ? "Edit" : "Add"}</button>
     </form>
   );
 };
